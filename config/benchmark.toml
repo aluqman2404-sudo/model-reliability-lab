@@ -1,0 +1,21 @@
+# Draft benchmark protocol shared by experiments. It is frozen once the first
+# experiment starts; any change after that is logged in the README progress
+# log and earlier results are rerun.
+
+[data]
+# Universes are added here as the research needs them, e.g.
+# sp500 = "^GSPC"
+start = "2000-01-01"
+
+[protocol]
+returns = "log"
+estimation_window = 1000   # trading days, about 4 years
+refit_every = 20           # trading days
+var_alphas = [0.05, 0.01]  # 95% and 99% VaR
+interval_level = 0.90      # two-sided return interval
+
+[periods]
+# Named stress periods reported separately from the full sample.
+gfc = ["2008-01-01", "2009-06-30"]
+covid = ["2020-02-15", "2020-06-30"]
+rates_2022 = ["2022-01-01", "2022-12-31"]
