@@ -17,7 +17,7 @@ def main() -> None:
     if not files:
         raise SystemExit("No CSV files in data/raw. Run scripts/download_data.py first.")
     for f in files:
-        report = check_prices(load_prices(f))
+        report = check_prices(load_prices(f, sort=False))
         status = "OK" if is_clean(report) else "PROBLEMS"
         print(f"\n{f.name}: {status}")
         print(json.dumps(report, indent=2))
