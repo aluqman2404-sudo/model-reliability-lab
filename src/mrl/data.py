@@ -10,12 +10,17 @@ import numpy as np
 import pandas as pd
 
 
-def load_prices(path: str | Path, date_col: str = "Date", price_col: str = "Close") -> pd.Series:
-    """Load a saved CSV of daily closing prices as a Series indexed by date."""
+def load_prices(path: str | Path, date_col: str = "Date", price_col: str = "Close",
+                sort: bool = True) -> pd.Series:
+    """Load a saved CSV of daily closing prices as a Series indexed by date.
+
+    sort: put the dates in order. Pass False to keep the order in the file,
+    so that check_prices can report out-of-order dates.
+    """
     df = pd.read_csv(path, parse_dates=[date_col])
     series = df.set_index(date_col)[price_col].astype(float)
     series.name = Path(path).stem
-    return series.sort_index()
+    return series.sort_index() if sort else series
 
 
 def check_prices(prices: pd.Series, jump_threshold: float = 0.15, gap_days: int = 5) -> dict:

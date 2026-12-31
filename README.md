@@ -27,7 +27,7 @@ outputs/       charts and tables produced by the code
 
 ## Getting started
 
-Requires Python 3.11 or later.
+Requires Python 3.12 or later.
 
 ```bash
 python -m venv .venv

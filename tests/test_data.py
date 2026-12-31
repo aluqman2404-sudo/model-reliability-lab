@@ -1,3 +1,6 @@
+import runpy
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -37,3 +40,19 @@ def test_load_prices_round_trip(tmp_path):
     loaded = load_prices(f)
     assert np.allclose(loaded.values, p.values)
     assert loaded.index.equals(p.index)
+
+
+def test_unsorted_file_is_flagged_by_check_script(tmp_path, monkeypatch, capsys):
+    raw = tmp_path / "data" / "raw"
+    raw.mkdir(parents=True)
+    f = raw / "test_2024-01-05.csv"
+    f.write_text("Date,Close\n2024-01-03,101\n2024-01-02,100\n2024-01-04,102\n")
+
+    script = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts" / "check_data.py"))
+    monkeypatch.setitem(script["main"].__globals__, "ROOT", tmp_path)
+    script["main"]()
+
+    out = capsys.readouterr().out
+    assert "PROBLEMS" in out
+    assert '"unsorted_dates": true' in out
+    assert load_prices(f).index.is_monotonic_increasing
