@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mrl"
 version = "0.1.0"
-description = "Model Reliability Lab: when financial models stop being trustworthy"
+description = "Model Reliability Lab: validating changes to market risk models"
 requires-python = ">=3.11"
 
 [tool.setuptools.packages.find]
