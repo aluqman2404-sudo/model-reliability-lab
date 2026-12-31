@@ -1,10 +1,14 @@
 # Open questions
 
-Candidate directions for the lab. Nothing here is committed: questions are added, dropped or narrowed as the foundations work and the literature log show what is interesting and what has already been done.
+The lab's main question, its test case, and other directions to keep open. Beyond the main question, nothing here is committed: questions are added, dropped or narrowed as the foundations work and the literature log show what is interesting and what has already been done.
 
-## Current line of enquiry
+## Main question
 
-**Does Shariah screening change model risk?** Screening removes conventional banks, interest-income firms and highly leveraged companies, the segments that often drive tail behaviour in crises. Do standard risk models fail differently on a Shariah-compliant universe than on its conventional parent, and does any difference follow the screening mechanism (largest in a banking crisis like 2008, smaller in 2020, possibly reversed in 2022)?
+**Can a validation framework establish when a market risk model needs to change, show that a proposed change is beneficial, and recognise when there isn't enough evidence to decide?** The models include both standard statistical ones, such as GARCH, and machine learning ones that can learn from new data. The aim isn't a model that changes itself whenever the market moves. The framework answers accept, reject or not enough evidence, and is judged by its false acceptance rate, false rejection rate and decision delay on simulated data where the truth is known. It is then compared on real data with a model that never changes and one that is recalibrated on a schedule.
+
+## Test case: Shariah versus conventional markets
+
+Do rules fixed on a conventional index still work on a Shariah-compliant one? Screening removes conventional banks and highly leveraged companies, so the two should differ most in a banking crisis like 2008, less in 2020, and possibly in reverse in 2022. These predictions are written down before the test is run. The main question doesn't depend on the result.
 
 ## Other directions to keep open
 

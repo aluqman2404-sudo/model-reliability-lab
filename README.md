@@ -2,6 +2,8 @@
 
 **When do financial models stop being trustworthy, why do they fail, and can we tell in time?**
 
+The main project is a validation framework that decides whether a market risk model, statistical or machine learning, should change: accept, reject or not enough evidence. Shariah versus conventional markets is its real-data test case.
+
 An open research lab on model risk: building standard financial models, testing them honestly on real data, and finding where and why their forecasts stop being reliable. The direction is allowed to change as the evidence comes in; the current open questions are in [QUESTIONS.md](QUESTIONS.md).
 
 ## How the lab works
